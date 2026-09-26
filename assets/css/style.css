@@ -167,6 +167,83 @@ body {
   contain-intrinsic-size: 1px 1200px;
 }
 
+/* Grouped mode: the outer album is a plain wrapper, each year keeps the grid. */
+.photo-album.is-grouped {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.gallery-year + .gallery-year {
+  margin-top: 28px;
+}
+
+.filter-bar {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid rgba(185, 108, 79, 0.08);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.filter-btn {
+  appearance: none;
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  background: var(--surface-muted);
+  border: 1px solid rgba(185, 108, 79, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(72, 50, 37, 0.12);
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.filter-btn.active-filter {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(185, 108, 79, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-btn {
+    transition: none;
+  }
+
+  .filter-btn:hover {
+    transform: none;
+  }
+}
+
+.gallery-year-title {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto 12px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--text);
+}
+
 .gallery-card {
   position: relative;
 }

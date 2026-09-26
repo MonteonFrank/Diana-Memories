@@ -2,6 +2,8 @@ let currentIndex = 0;
 let images = [];
 const preloadedImageUrls = new Set();
 const FAVORITES_STORAGE_KEY = 'dianaMemoriesFavoritesV1';
+const PHOTOS_JSON_URL = 'data/photos.json';
+const UNDATED_YEAR_LABEL = 'Memories';
 
 document.addEventListener('DOMContentLoaded', () => {
   buildNav();
@@ -14,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
     renderFavoritesGallery(favoritesAlbum);
   } else if (photoAlbum && photoAlbum.dataset.galleryJson) {
     renderJsonGallery(photoAlbum, photoAlbum.dataset.galleryJson);
+  } else if (photoAlbum && photoAlbum.dataset.gallerySrc !== undefined) {
+    renderGalleryByYear(photoAlbum, photoAlbum.dataset.gallerySrc || PHOTOS_JSON_URL);
   }
 
   if (clearFavoritesButton) {
@@ -227,53 +231,180 @@ function renderJsonGallery(photoAlbum, scriptId) {
   photoAlbum.innerHTML = '';
 
   galleryItems.forEach((item, index) => {
-    const image = document.createElement('img');
-    const fullUrl = item.full || item.src || item.thumb;
-    const thumbUrl = item.thumb || item.src || item.full;
-    image.src = item.thumb || item.src || item.full;
-    image.alt = item.alt || `Gallery image ${index + 1}`;
-    image.loading = index < 4 ? 'eager' : 'lazy';
-    image.fetchPriority = index === 0 ? 'high' : 'auto';
-    image.decoding = 'async';
-    image.dataset.index = String(index);
-    image.dataset.full = fullUrl;
+    photoAlbum.appendChild(buildGalleryCard(item, index));
+  });
+}
 
-    if (item.width) {
-      image.width = item.width;
+function buildGalleryCard(item, index) {
+  const image = document.createElement('img');
+  const fullUrl = item.full || item.src || item.thumb;
+  const thumbUrl = item.thumb || item.src || item.full;
+  image.src = item.thumb || item.src || item.full;
+  image.alt = item.alt || `Gallery image ${index + 1}`;
+  image.loading = index < 4 ? 'eager' : 'lazy';
+  image.fetchPriority = index === 0 ? 'high' : 'auto';
+  image.decoding = 'async';
+  image.dataset.index = String(index);
+  image.dataset.full = fullUrl;
+
+  if (item.width) {
+    image.width = item.width;
+  }
+
+  if (item.height) {
+    image.height = item.height;
+  }
+
+  image.addEventListener('click', () => enlargeImage(image));
+  image.addEventListener('pointerenter', () => preloadImage(image.dataset.full));
+  image.addEventListener('touchstart', () => preloadImage(image.dataset.full), { passive: true, once: true });
+
+  const favoriteEntry = buildFavoriteEntry({
+    full: fullUrl,
+    thumb: thumbUrl,
+    alt: image.alt,
+  });
+
+  const mediaWrapper = document.createElement('div');
+  mediaWrapper.className = 'gallery-card';
+  mediaWrapper.appendChild(buildFavoriteButton(favoriteEntry));
+
+  if (item.thumbWebp) {
+    const picture = document.createElement('picture');
+    const webpSource = document.createElement('source');
+    webpSource.type = 'image/webp';
+    webpSource.srcset = item.thumbWebp;
+    picture.appendChild(webpSource);
+    picture.appendChild(image);
+    mediaWrapper.appendChild(picture);
+  } else {
+    mediaWrapper.appendChild(image);
+  }
+
+  return mediaWrapper;
+}
+
+async function renderGalleryByYear(photoAlbum, jsonUrl) {
+  let parsedData;
+
+  try {
+    const response = await fetch(jsonUrl, { cache: 'no-cache' });
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
     }
 
-    if (item.height) {
-      image.height = item.height;
-    }
+    parsedData = await response.json();
+  } catch (error) {
+    console.error(`Failed to load gallery data from ${jsonUrl}.`, error);
+    return;
+  }
 
-    image.addEventListener('click', () => enlargeImage(image));
-    image.addEventListener('pointerenter', () => preloadImage(image.dataset.full));
-    image.addEventListener('touchstart', () => preloadImage(image.dataset.full), { passive: true, once: true });
+  const galleryItems = normalizeGalleryItems(parsedData);
 
-    const favoriteEntry = buildFavoriteEntry({
-      full: fullUrl,
-      thumb: thumbUrl,
-      alt: image.alt,
+  if (galleryItems.length === 0) {
+    console.error('Gallery JSON does not contain any images.');
+    return;
+  }
+
+  const groups = groupItemsByYear(galleryItems);
+  const years = sortYearKeys(Object.keys(groups));
+  photoAlbum.innerHTML = '';
+  photoAlbum.classList.add('is-grouped');
+  photoAlbum.appendChild(buildYearFilterBar(years, photoAlbum));
+
+  let renderIndex = 0;
+
+  years.forEach((year) => {
+    const section = document.createElement('section');
+    section.className = 'gallery-year';
+    section.dataset.year = year;
+
+    const heading = document.createElement('h2');
+    heading.className = 'gallery-year-title';
+    heading.textContent = year;
+
+    const yearAlbum = document.createElement('div');
+    yearAlbum.className = 'photo-album gallery-year-grid';
+
+    groups[year].forEach((item) => {
+      yearAlbum.appendChild(buildGalleryCard(item, renderIndex));
+      renderIndex += 1;
     });
 
-    const mediaWrapper = document.createElement('div');
-    mediaWrapper.className = 'gallery-card';
-    mediaWrapper.appendChild(buildFavoriteButton(favoriteEntry));
-
-    if (item.thumbWebp) {
-      const picture = document.createElement('picture');
-      const webpSource = document.createElement('source');
-      webpSource.type = 'image/webp';
-      webpSource.srcset = item.thumbWebp;
-      picture.appendChild(webpSource);
-      picture.appendChild(image);
-      mediaWrapper.appendChild(picture);
-    } else {
-      mediaWrapper.appendChild(image);
-    }
-
-    photoAlbum.appendChild(mediaWrapper);
+    section.appendChild(heading);
+    section.appendChild(yearAlbum);
+    photoAlbum.appendChild(section);
   });
+
+  // Lightbox navigation relies on a flat, in-render-order list of images.
+  images = Array.from(document.querySelectorAll('.photo-album img'));
+}
+
+function buildYearFilterBar(years, photoAlbum) {
+  const bar = document.createElement('div');
+  bar.className = 'filter-bar';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Filter photos by year');
+
+  const buttons = ['All', ...years].map((label) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'filter-btn';
+    button.textContent = label;
+    button.dataset.year = label;
+    button.setAttribute('aria-pressed', 'false');
+
+    button.addEventListener('click', () => {
+      applyYearFilter(photoAlbum, label);
+      buttons.forEach((other) => {
+        const active = other === button;
+        other.classList.toggle('active-filter', active);
+        other.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    });
+
+    bar.appendChild(button);
+    return button;
+  });
+
+  buttons[0].classList.add('active-filter');
+  buttons[0].setAttribute('aria-pressed', 'true');
+
+  return bar;
+}
+
+function applyYearFilter(photoAlbum, year) {
+  photoAlbum.querySelectorAll('.gallery-year').forEach((section) => {
+    section.hidden = year !== 'All' && section.dataset.year !== year;
+  });
+}
+
+function groupItemsByYear(galleryItems) {
+  return galleryItems.reduce((groups, item) => {
+    const year = getYearLabel(item.date);
+    (groups[year] = groups[year] || []).push(item);
+    return groups;
+  }, {});
+}
+
+function getYearLabel(isoDate) {
+  if (typeof isoDate !== 'string' || isoDate.trim() === '') {
+    return UNDATED_YEAR_LABEL;
+  }
+
+  const parsed = new Date(isoDate);
+  return Number.isNaN(parsed.getTime()) ? UNDATED_YEAR_LABEL : String(parsed.getFullYear());
+}
+
+function sortYearKeys(years) {
+  const numericYears = years
+    .filter((year) => year !== UNDATED_YEAR_LABEL)
+    .sort((a, b) => Number(b) - Number(a));
+
+  return years.includes(UNDATED_YEAR_LABEL)
+    ? [...numericYears, UNDATED_YEAR_LABEL]
+    : numericYears;
 }
 
 function normalizeGalleryItems(parsedData) {
@@ -309,6 +440,16 @@ function normalizeGalleryItem(item, index, basePath, thumbsPath, altPrefix) {
 
   if (!item || typeof item !== 'object') {
     return null;
+  }
+
+  // Schema produced by sync_photos.py: { filename, path, date }
+  if (typeof item.path === 'string' && typeof item.filename === 'string') {
+    return {
+      ...item,
+      thumb: item.thumb || item.path,
+      full: item.full || item.path,
+      alt: item.alt || `${altPrefix} ${index + 1}`,
+    };
   }
 
   if (typeof item.file === 'string') {
