@@ -1,0 +1,42 @@
+{
+  "site": {
+    "title": "Diana Memories",
+    "tagline": "Moments Worth Keeping Close"
+  },
+  "mainNav": [
+    { "label": "Main Page", "href": "index.html" },
+    { "label": "Favorites", "href": "favorites.html" },
+    { "label": "Life Notes", "href": "letters-to-diana.html" },
+    { "label": "Videos", "href": "video-memories.html" }
+  ],
+  "yearGroups": [
+    {
+      "year": "2023",
+      "albums": [
+        { "label": "New Born", "href": "new-born.html" },
+        { "label": "Christmas 2023", "href": "christmas-album.html" },
+        { "label": "Memories 2023", "href": "memories-2023.html" }
+      ]
+    },
+    {
+      "year": "2024",
+      "albums": [
+        { "label": "Baptism", "href": "baptism.html" },
+        { "label": "1st Birthday", "href": "birthday.html" },
+        { "label": "Month by Month", "href": "monthbymonth.html" },
+        { "label": "Session with Cousins", "href": "sessioncousins.html" },
+        { "label": "Christmas 2024", "href": "christmas2-album.html" }
+      ]
+    },
+    {
+      "year": "2025",
+      "albums": [
+        { "label": "1st Beach Trip", "href": "beach-trip-2025.html" },
+        { "label": "2 years old!", "href": "two-years-old.html" },
+        { "label": "2nd Birthday Party", "href": "second-birthday-2025.html" },
+        { "label": "Christmas 2025", "href": "christmas-2025.html" },
+        { "label": "Happy Moments 2025", "href": "happy-moments-2025.html" }
+      ]
+    }
+  ]
+}

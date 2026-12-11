@@ -1,0 +1,205 @@
+/**
+ * CSS Design Tokens & Variables
+ * Defines all colors, typography, spacing, and animation parameters
+ * This is the single source of truth for the site's visual design
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ========================================================================
+     COLOR PALETTE
+     ======================================================================== */
+
+  /* Primary Colors */
+  --color-bg: #f8f4ee;
+  --color-bg-light: #fbf8f2;
+  --color-surface: rgba(255, 253, 249, 0.9);
+  --color-surface-muted: #f2e9dd;
+
+  /* Text Colors */
+  --color-text: #2e2a27;
+  --color-text-muted: #746b64;
+  --color-text-light: #9b8f86;
+
+  /* Accent Colors */
+  --color-accent: #d9896a;
+  --color-accent-deep: #b96c4f;
+  --color-accent-light: #e8b3a0;
+
+  /* Thematic Colors */
+  --color-sage: #a8c6b0;
+  --color-sage-light: #c5dace;
+  --color-highlight: #f1d39a;
+  --color-highlight-light: #f5ddb3;
+
+  /* Interactive States */
+  --color-hover: linear-gradient(135deg, var(--color-accent), var(--color-accent-deep));
+  --color-focus: var(--color-accent);
+  --color-active: var(--color-accent-deep);
+
+  /* Overlay & Borders */
+  --color-overlay-dark: rgba(72, 50, 37, 0.5);
+  --color-border-subtle: rgba(185, 108, 79, 0.08);
+  --color-border-moderate: rgba(185, 108, 79, 0.1);
+
+  /* ========================================================================
+     TYPOGRAPHY
+     ======================================================================== */
+
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Manrope', sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.4rem;
+  --font-size-4xl: 3.5rem;
+  --font-size-5xl: 4.2rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 0.98;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.12em;
+
+  /* ========================================================================
+     SPACING
+     ======================================================================== */
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 40px;
+
+  /* ========================================================================
+     BORDER RADIUS
+     ======================================================================== */
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-full: 999px;
+
+  /* ========================================================================
+     SHADOWS
+     ======================================================================== */
+
+  --shadow-sm: 0 2px 4px rgba(72, 50, 37, 0.06);
+  --shadow-soft: 0 14px 28px rgba(72, 50, 37, 0.08);
+  --shadow-md: 0 20px 40px rgba(72, 50, 37, 0.1);
+  --shadow: 0 22px 50px rgba(72, 50, 37, 0.12);
+  --shadow-lg: 0 25px 60px rgba(72, 50, 37, 0.14);
+
+  /* ========================================================================
+     TRANSITIONS & ANIMATIONS
+     ======================================================================== */
+
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.22s ease;
+  --transition-slow: 0.35s ease;
+
+  --duration-fade-up: 0.65s;
+  --duration-fade-up-delayed: 0.72s;
+
+  /* ========================================================================
+     LAYOUT
+     ======================================================================== */
+
+  --max-width: 1100px;
+  --container-padding-mobile: 16px;
+  --container-padding-tablet: 24px;
+  --container-padding-desktop: 32px;
+
+  /* ========================================================================
+     BREAKPOINTS
+     ======================================================================== */
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/* ============================================================================
+   RESET & BASE
+   ============================================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

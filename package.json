@@ -1,0 +1,19 @@
+{
+  "name": "diana-memories",
+  "version": "2.0.0",
+  "description": "Diana Memories - A photo album website celebrating milestones and family moments",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev-server.js",
+    "generate-galleries": "node scripts/generate-galleries.js",
+    "lint": "echo 'No linter configured yet'",
+    "test": "echo 'No tests configured yet'"
+  },
+  "keywords": ["photo", "album", "memories", "family"],
+  "author": "Frank Monteon",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
