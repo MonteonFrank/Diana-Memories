@@ -5375,6 +5375,39 @@
       ],
       "htmlFile": "happy-moments-2025.html",
       "scriptId": "happymoments2025-gallery-data"
+    },
+    "new-year-2026": {
+      "images": [
+        {
+          "thumb": "./assets/images/2026/new-year-2026/IMG_9657.JPG",
+          "full": "./assets/images/2026/new-year-2026/IMG_9657.JPG",
+          "alt": "New Year Photo 1"
+        },
+        {
+          "thumb": "./assets/images/2026/new-year-2026/IMG_9658.JPG",
+          "full": "./assets/images/2026/new-year-2026/IMG_9658.JPG",
+          "alt": "New Year Photo 2"
+        }
+      ]
+    },
+    "vacation-2026": {
+      "images": [
+        {
+          "thumb": "./assets/images/2026/vacation-2026/IMG_9660.JPG",
+          "full": "./assets/images/2026/vacation-2026/IMG_9660.JPG",
+          "alt": "Vacation Photo 1"
+        },
+        {
+          "thumb": "./assets/images/2026/vacation-2026/IMG_9661.JPG",
+          "full": "./assets/images/2026/vacation-2026/IMG_9661.JPG",
+          "alt": "Vacation Photo 2"
+        },
+        {
+          "thumb": "./assets/images/2026/vacation-2026/IMG_9662.JPG",
+          "full": "./assets/images/2026/vacation-2026/IMG_9662.JPG",
+          "alt": "Vacation Photo 3"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vacation 2026</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <p class="header-kicker">Adventure</p>
+    <h1>Vacation 2026</h1>
+    <p class="header-subtitle">Diana's adventure moments in 2026, full of exploration and fun.</p>
+  </header>
+
+  <div id="site-nav"></div>
+
+  <div class="photo-album" data-gallery-json="vacation-2026-gallery-data"></div>
+
+  <div id="lightbox" class="lightbox" style="display: none;" onclick="closeLightbox()">
+    <img id="lightbox-img" alt="Enlarged Image">
+  </div>
+
+  <script id="vacation-2026-gallery-data" type="application/json">
+    {
+      "images": [
+        { "thumb": "./assets/images/2026/vacation-2026/IMG_9660.JPG", "full": "./assets/images/2026/vacation-2026/IMG_9660.JPG", "alt": "Vacation Photo 1" },
+        { "thumb": "./assets/images/2026/vacation-2026/IMG_9661.JPG", "full": "./assets/images/2026/vacation-2026/IMG_9661.JPG", "alt": "Vacation Photo 2" },
+        { "thumb": "./assets/images/2026/vacation-2026/IMG_9662.JPG", "full": "./assets/images/2026/vacation-2026/IMG_9662.JPG", "alt": "Vacation Photo 3" }
+      ]
+    }
+  </script>
+
+  <script src="./assets/js/scripts.js"></script>
+
+</body>
+
+</html>

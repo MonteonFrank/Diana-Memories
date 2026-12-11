@@ -37,6 +37,13 @@
         { "label": "Christmas 2025", "href": "christmas-2025.html" },
         { "label": "Happy Moments 2025", "href": "happy-moments-2025.html" }
       ]
+    },
+    {
+      "year": "2026",
+      "albums": [
+        { "label": "New Year 2026", "href": "new-year-2026.html" },
+        { "label": "Vacation 2026", "href": "vacation-2026.html" }
+      ]
     }
   ]
 }
