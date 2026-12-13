@@ -41,6 +41,7 @@
     {
       "year": "2026",
       "albums": [
+        { "label": "Kindergarten K1B", "href": "kindergarten-k1b.html" },
         { "label": "New Year 2026", "href": "new-year-2026.html" },
         { "label": "Vacation 2026", "href": "vacation-2026.html" }
       ]

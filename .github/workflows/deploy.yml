@@ -32,6 +32,8 @@ jobs:
 
           cp ./*.html dist/
           rsync -a ./assets/ dist/assets/
+          mkdir -p dist/data
+          cp ./data/nav-config.json dist/data/
 
           python3 - <<'PY'
           import json
