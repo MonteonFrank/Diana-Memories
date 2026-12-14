@@ -431,7 +431,6 @@ function buildGalleryCard(item, index) {
   const image = document.createElement('img');
   const fullUrl = item.full || item.src || item.thumb;
   const thumbUrl = item.thumb || item.src || item.full;
-  image.src = item.thumb || item.src || item.full;
   image.alt = item.alt || `Gallery image ${index + 1}`;
   image.loading = index < 4 ? 'eager' : 'lazy';
   image.fetchPriority = index === 0 ? 'high' : 'auto';
@@ -441,6 +440,7 @@ function buildGalleryCard(item, index) {
 
   if (item.width) image.width = item.width;
   if (item.height) image.height = item.height;
+  image.src = thumbUrl;
 
   image.addEventListener('click', () => enlargeImage(image));
   image.addEventListener('pointerenter', () => preloadImage(image.dataset.full));
