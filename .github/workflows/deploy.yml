@@ -35,6 +35,7 @@ jobs:
             --exclude='/images/2026/Birthay 2026/***' \
             --exclude='/images/2026/Halloween 2026/***' \
             --exclude='/images/2026/Life in 2026/***' \
+            --exclude='/images/2026/Christmas 2026/***' \
             ./assets/ dist/assets/
           mkdir -p dist/data
           cp ./data/nav-config.json dist/data/
