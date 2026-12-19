@@ -21,6 +21,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            /*.html
+            /assets/css/**
+            /assets/js/**
+            /assets/img/**
+            /assets/images/2026/Kindergarten K1B/**
+            /assets/images/2026/web/**
+            /data/galleries.json
+            /data/nav-config.json
+            /2023/**/thumbs/**
+            /2024/**/thumbs/**
+            /2025/**/thumbs/**
+          sparse-checkout-cone-mode: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -129,14 +143,15 @@ jobs:
 
             rel = Path(ref[2:])
             src = root / rel
-            if not src.is_file():
-              continue
 
             if ref in gallery_full_refs and rel.parts and rel.parts[0] in media_roots and 'thumbs' not in rel.parts:
               thumb_src = src.parent / 'thumbs' / src.name
               if thumb_src.is_file():
                 copy_file(thumb_src, dist / rel)
                 continue
+
+            if not src.is_file():
+              continue
 
             copy_file(src, dist / rel)
           PY
