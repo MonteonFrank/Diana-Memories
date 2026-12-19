@@ -5,38 +5,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diana's Photo Album</title>
-  <link rel="stylesheet" href="./assets/css/landing.css?v=20261217-home-refresh2">
+  <link rel="stylesheet" href="./assets/css/landing.css?v=20261219-scrapbook-mosaic">
 </head>
 
 <body>
   <header class="home-hero">
     <div class="home-hero-copy">
-      <p class="home-eyebrow">Diana Memories</p>
-      <h1>Moments Worth Keeping Close</h1>
-      <p class="home-intro">Holidays, milestones, and everyday moments—kept close in one place.</p>
+      <p class="home-eyebrow">Diana Memories <span>2023-2026</span></p>
+      <h1>Small moments.<br>Big memories.</h1>
+      <p class="home-intro">A growing scrapbook of the people, places, and little milestones we love.</p>
       <div class="home-actions">
-        <a href="#year-2026" class="home-button home-button-primary">Browse albums</a>
+        <a href="#year-2026" class="home-button home-button-primary">Explore the albums <span aria-hidden="true">&rarr;</span></a>
         <a href="video-memories.html" class="home-button home-button-secondary">Watch videos</a>
       </div>
       <a href="letters-to-diana.html" class="home-letter-link">
-        <span class="home-letter-title">Letters to Diana</span>
-        <span class="home-letter-copy">Little reminders of how loved you are</span>
+        <span class="home-letter-title">A little note for later</span>
+        <span class="home-letter-copy">Read the letters saved for Diana</span>
       </a>
     </div>
-    <figure class="home-feature">
-      <img
-        src="./assets/images/2026/web/christmas-2026/8E4A5595.jpg"
-        alt="Adriana, Diana, and their family sharing a Christmas moment"
-        fetchpriority="high"
-        decoding="async">
-      <figcaption class="home-feature-caption">
-        <span class="home-feature-kicker">Featured album</span>
-        <a href="christmas-2026.html">
-          <strong>Christmas 2026</strong>
-          <span>Explore the photos</span>
-        </a>
-      </figcaption>
-    </figure>
+    <div class="home-collage" aria-label="Featured albums">
+      <a class="home-collage-photo home-collage-christmas" href="christmas-2026.html">
+        <img
+          src="./assets/images/2026/web/christmas-2026/8E4A5595.jpg"
+          alt=""
+          fetchpriority="high"
+          decoding="async">
+        <span class="home-collage-caption"><span>Holiday moments</span><strong>Christmas 2026</strong></span>
+      </a>
+      <a class="home-collage-photo home-collage-life" href="life-in-2026.html">
+        <img loading="lazy" decoding="async" src="./assets/images/2026/web/life-in-2026/thumbs/IMG_8181.jpeg" alt="">
+        <span class="home-collage-caption"><span>Everyday joy</span><strong>Life in 2026</strong></span>
+      </a>
+      <a class="home-collage-photo home-collage-birthday" href="birthday-2026.html">
+        <img loading="lazy" decoding="async" src="./assets/images/2026/web/birthday-2026/thumbs/IMG_8924.jpeg" alt="">
+        <span class="home-collage-caption"><span>Another trip around the sun</span><strong>Birthday 2026</strong></span>
+      </a>
+      <a class="home-collage-photo home-collage-school" href="kindergarten-k1b.html">
+        <img loading="lazy" decoding="async" src="./assets/images/2026/Kindergarten K1B/thumbs/IMG_9669.JPG" alt="">
+        <span class="home-collage-caption"><span>Growing up</span><strong>Kindergarten</strong></span>
+      </a>
+    </div>
   </header>
 
   <div id="site-nav"></div>
