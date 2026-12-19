@@ -11,21 +11,13 @@
   ],
   "yearGroups": [
     {
-      "year": "2023",
+      "year": "2026",
       "albums": [
-        { "label": "New Born", "href": "new-born.html" },
-        { "label": "Christmas 2023", "href": "christmas-album.html" },
-        { "label": "Memories 2023", "href": "memories-2023.html" }
-      ]
-    },
-    {
-      "year": "2024",
-      "albums": [
-        { "label": "Baptism", "href": "baptism.html" },
-        { "label": "1st Birthday", "href": "birthday.html" },
-        { "label": "Month by Month", "href": "monthbymonth.html" },
-        { "label": "Session with Cousins", "href": "sessioncousins.html" },
-        { "label": "Christmas 2024", "href": "christmas2-album.html" }
+        { "label": "Kindergarten K1B", "href": "kindergarten-k1b.html" },
+        { "label": "Birthday 2026", "href": "birthday-2026.html" },
+        { "label": "Halloween 2026", "href": "halloween-2026.html" },
+        { "label": "Life in 2026", "href": "life-in-2026.html" },
+        { "label": "Christmas 2026", "href": "christmas-2026.html" }
       ]
     },
     {
@@ -39,13 +31,21 @@
       ]
     },
     {
-      "year": "2026",
+      "year": "2024",
       "albums": [
-        { "label": "Kindergarten K1B", "href": "kindergarten-k1b.html" },
-        { "label": "Birthday 2026", "href": "birthday-2026.html" },
-        { "label": "Halloween 2026", "href": "halloween-2026.html" },
-        { "label": "Life in 2026", "href": "life-in-2026.html" },
-        { "label": "Christmas 2026", "href": "christmas-2026.html" }
+        { "label": "Baptism", "href": "baptism.html" },
+        { "label": "1st Birthday", "href": "birthday.html" },
+        { "label": "Month by Month", "href": "monthbymonth.html" },
+        { "label": "Session with Cousins", "href": "sessioncousins.html" },
+        { "label": "Christmas 2024", "href": "christmas2-album.html" }
+      ]
+    },
+    {
+      "year": "2023",
+      "albums": [
+        { "label": "New Born", "href": "new-born.html" },
+        { "label": "Christmas 2023", "href": "christmas-album.html" },
+        { "label": "Memories 2023", "href": "memories-2023.html" }
       ]
     }
   ]

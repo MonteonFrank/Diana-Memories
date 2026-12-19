@@ -11,7 +11,7 @@ async function buildNav() {
   if (!placeholder) return;
 
   try {
-    const response = await fetch('./data/nav-config.json');
+    const response = await fetch('./data/nav-config.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Failed to load nav config: ${response.status}`);
     
     const config = await response.json();
